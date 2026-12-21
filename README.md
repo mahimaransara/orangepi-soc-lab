@@ -35,6 +35,7 @@ that lands on my phone (Telegram). A **Kali Linux red-team playbook** attacks th
 | `threat_report.py` | Collects 24 h of honeypot + IDS facts, maps honeypot commands to ATT&CK with regexes, asks Claude for a structured triage (`output_config` JSON schema), writes Markdown, sends Telegram. Works without AI too (`--no-ai`). |
 | `install-seclab.sh` | systemd service + timer: report every day at 07:30. |
 | `kali/redteam.sh` | 19 attacks in 5 phases (recon, credential, honeypot post-exploitation, SMB, web) with timestamped markers. |
+| `kali/redteam.ps1` | Same playbook for plain Windows (PowerShell + .NET sockets + curl.exe), no Kali or nmap needed; 16 of the 19 attacks (raw-packet scans skipped). |
 | `scorecard.py` | Reads the logs + Kali markers and prints a coverage table with time-to-detect. |
 
 ## Detection rules (custom)
