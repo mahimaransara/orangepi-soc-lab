@@ -73,6 +73,9 @@ docker compose stop juiceshop
 Every ❌ in the scorecard is a detection-engineering task: write or tune a rule in `local.rules`,
 reload Suricata live (`docker kill -s USR2 suricata`), re-run that phase.
 
+**Latest run:** 14/19 detected on the first pass, **16/19 after tuning two rules** (every attack the
+Windows playbook can run). Write-up: [results/2026-12-21-red-team-run.md](results/2026-12-21-red-team-run.md).
+
 ## Problems I hit and how I fixed them
 
 | Problem | Cause | Fix |
@@ -82,6 +85,7 @@ reload Suricata live (`docker kill -s USR2 suricata`), re-run that phase.
 | Rule load error on the command-injection rule | `;` inside a `pcre` must be escaped as `\;` | Fixed the rule |
 | `tailscale0: No such device` | Tailscale runs in userspace-networking mode, there is no tun interface to sniff | Capture only `end0` (wired lab link) and `wlan0`; Cowrie still logs tailnet attackers |
 | "Go HTTP Client" and SSDP alerts every few minutes | The Pi's own containers calling home | `threshold.config` suppressions + the report ignores alerts whose source is the Pi itself |
+| Ping sweep and directory brute force not detected | Windows ping is 1/s; Juice Shop answers unknown paths with 200, not 404 | Slower ICMP threshold + new request-burst rule (sid 9000028) |
 | `/etc/passwd` counted as "create account" | Regex `passwd\b` too loose | Only match `passwd` as a command |
 
 ## Security notes

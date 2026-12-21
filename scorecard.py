@@ -26,7 +26,7 @@ TESTS = {
     "T12": ("Interactive intrusion + persistence", "T1078 / T1053.003 / T1098.004", [("cowrie", "cowrie.command.input", 1)]),
     "T13": ("SMB share enumeration", "T1135", [("sid", 9000012), ("msg", r"SMB|NETBIOS")]),
     "T20": ("Nikto web vulnerability scan", "T1595.002", [("sid", 9000020), ("msg", r"[Nn]ikto")]),
-    "T21": ("Directory brute force", "T1595.003", [("sid", 9000026), ("msg", r"gobuster|dirbuster")]),
+    "T21": ("Directory brute force", "T1595.003", [("sid", 9000026), ("sid", 9000028), ("msg", r"gobuster|dirbuster|content discovery")]),
     "T22": ("SQL injection (UNION SELECT)", "T1190", [("sid", 9000021), ("msg", r"SQL|UNION")]),
     "T23": ("SQL injection login bypass", "T1190", [("sid", 9000023), ("sid", 9000022)]),
     "T24": ("Cross-site scripting probe", "T1059.007", [("sid", 9000024), ("msg", r"XSS|[Ss]cript")]),
