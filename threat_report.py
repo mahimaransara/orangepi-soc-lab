@@ -174,13 +174,13 @@ def collect(hours):
 
 SCHEMA = {
     "type": "object", "additionalProperties": False,
-    "required": ["overall_severity", "headline", "executive_summary", "sinhala_summary", "attackers",
+    "required": ["overall_severity", "headline", "executive_summary", "phone_summary", "attackers",
                  "iocs", "recommendations", "false_positive_notes"],
     "properties": {
         "overall_severity": {"type": "string", "enum": ["none", "low", "medium", "high", "critical"]},
         "headline": {"type": "string"},
         "executive_summary": {"type": "string"},
-        "sinhala_summary": {"type": "string"},
+        "phone_summary": {"type": "string"},
         "attackers": {"type": "array", "items": {
             "type": "object", "additionalProperties": False,
             "required": ["ip", "verdict", "severity", "kill_chain_stage", "narrative"],
@@ -206,7 +206,7 @@ Networks: 'lan' and 'tailnet' sources are the owner's own devices or a Kali red-
 (label those lab-red-team unless the evidence says otherwise); 'internet' sources are real.
 Be concrete and short. Only use facts in the input; never invent IPs, hashes or counts.
 Recommendations must be things a home-lab owner can actually do (ufw, fail2ban, key-only SSH,
-Tailscale ACLs, patching). sinhala_summary: 2-3 plain sentences in Sinhala for a phone notification."""
+Tailscale ACLs, patching). phone_summary: 2-3 plain sentences in clear, professional English for a phone notification."""
 
 
 def analyse(facts):
@@ -321,7 +321,7 @@ def main():
         else:
             h, i = facts["honeypot"], facts["ids"]
             head = html.escape(ai["headline"]) if ai else "AI step skipped"
-            si = html.escape(ai["sinhala_summary"]) if ai else ""
+            si = html.escape(ai["phone_summary"]) if ai else ""
             sev = ai["overall_severity"].upper() if ai else "?"
             telegram(f"🛡 <b>Threat report</b> ({a.hours}h) · severity <b>{sev}</b>\n{head}\n\n{si}\n\n"
                      f"Honeypot: {h['sessions']} sessions, {h['login_attempts']} logins · IDS: {i['alerts']} alerts · "

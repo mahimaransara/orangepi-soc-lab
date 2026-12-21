@@ -27,9 +27,9 @@ WantedBy=timers.target
 EOF
 systemctl daemon-reload
 systemctl enable --now threat-report.timer
-echo "පළමු report එක දැන් හදනවා (තත්පර 20-40)..."
+echo "Generating the first report now (20-40 seconds)..."
 if systemctl start threat-report.service; then
-  echo "✅ හරි. Telegram එකට report එක ආවාද බලන්න. ඕනම වෙලාවක: sudo systemctl start threat-report"
+  echo "✅ Done. Check that the report arrived in Telegram. Run again any time: sudo systemctl start threat-report"
 else
-  echo "!! Report එක fail වුණා:"; journalctl -u threat-report -n 20 --no-pager
+  echo "!! The report failed:"; journalctl -u threat-report -n 20 --no-pager
 fi

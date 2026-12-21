@@ -17,7 +17,7 @@ that lands on my phone (Telegram). A **Kali Linux red-team playbook** attacks th
  │  Juice Shop :3003 (vulnerable web target, only during red-team sessions)                     │
  │                                                                                               │
  │  threat_report.py ── facts + MITRE mapping (local) ──► Claude (JSON schema) ──► Markdown report │
- │                                     └──► Telegram summary (English + Sinhala) + report file   │
+ │                                     └──► Telegram summary (English) + report file             │
  │  scorecard.py ── "which attack was detected, by which rule, how fast"                         │
  │  seclab-exporter ──► Prometheus ──► Grafana SOC dashboard   (see orangepi-devops-platform)     │
  │  MCP server ──► Claude can investigate alerts on request    (see orangepi-mcp-server)          │
