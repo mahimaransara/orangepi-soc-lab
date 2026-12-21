@@ -1,0 +1,54 @@
+# Lab 1: SOC sensor stack = Cowrie honeypot + Suricata IDS (passive, IDS-only)
+# Runs as the normal user (docker group). Start: docker compose up -d
+name: seclab
+services:
+  cowrie:
+    image: cowrie/cowrie:latest
+    container_name: cowrie
+    restart: unless-stopped
+    ports:
+      - "2222:2222"     # fake SSH
+      - "2323:2223"     # fake Telnet
+    environment:
+      COWRIE_HONEYPOT_HOSTNAME: srv-db01
+      COWRIE_TELNET_ENABLED: "yes"
+      COWRIE_OUTPUT_JSONLOG_ENABLED: "true"
+    volumes:
+      - ./cowrie/log:/cowrie/cowrie-git/var/log/cowrie          # cowrie.json = every login/command
+      - ./cowrie/downloads:/cowrie/cowrie-git/var/lib/cowrie/downloads  # malware the attacker fetched
+    mem_limit: 256m
+    cpus: 0.5
+    cpuset: "0-5"
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  suricata:
+    image: jasonish/suricata:7.0
+    container_name: suricata
+    restart: unless-stopped
+    network_mode: host            # must see the real interfaces; listens only, never blocks
+    cap_add: [NET_ADMIN, NET_RAW, SYS_NICE]
+    command: ["-c", "/etc/suricata/suricata.yaml", "-i", "end0", "-i", "wlan0"]
+    volumes:
+      - ./suricata/etc:/etc/suricata
+      - ./suricata/log:/var/log/suricata
+      - ./suricata/lib:/var/lib/suricata
+    mem_limit: 640m
+    cpus: 1.0
+    cpuset: "0-5"
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "2"}
+
+  # Lab 2 target: deliberately vulnerable web app. Only runs during a red-team session:
+  #   docker compose --profile lab up -d juiceshop     /    docker compose stop juiceshop
+  juiceshop:
+    image: bkimminich/juice-shop:latest
+    container_name: juiceshop
+    profiles: ["lab"]
+    restart: "no"
+    ports:
+      - "3003:3000"
+    mem_limit: 384m
+    cpus: 1.0
+    cpuset: "0-5"

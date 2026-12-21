@@ -1,0 +1,8 @@
+cowrie/log/
+cowrie/downloads/
+suricata/log/
+suricata/lib/
+suricata/etc/
+reports/
+__pycache__/
+*.log
